@@ -4,8 +4,11 @@ import { Route, Switch } from "react-router-dom";
 import SignupFormPage from "./components/SignupFormPage";
 import LoginFormPage from "./components/LoginFormPage";
 import { authenticate } from "./store/session";
-import Navigation from "./components/Navigation";
 import LandingPage from "./components/pages/LandingPage";
+import CreatePostDashboard from "./components/dashboard/CreatePostDashboard";
+import DefaultLayout from "./layouts/DefaultLayout";
+import DashboardLayout from "./layouts/DashboardLayout";
+
 function App() {
   const dispatch = useDispatch();
   const [isLoaded, setIsLoaded] = useState(false);
@@ -13,23 +16,33 @@ function App() {
     dispatch(authenticate()).then(() => setIsLoaded(true));
   }, [dispatch]);
 
+  if (!isLoaded) {
+    return null;
+  }
+
   return (
-    <>
-      <Navigation isLoaded={isLoaded} />
-      {isLoaded && (
-        <Switch>
-          <Route path="/login" >
-            <LoginFormPage />
-          </Route>
-          <Route path="/signup">
-            <SignupFormPage />
-          </Route>
-          <Route exact path="/">
-            <LandingPage />
-          </Route>
-        </Switch>
-      )}
-    </>
+    <Switch>
+      <Route path="/dashboard">
+        <DashboardLayout>
+          <CreatePostDashboard />
+        </DashboardLayout>
+      </Route>
+      <Route path="/login">
+        <DefaultLayout isLoaded={isLoaded}>
+          <LoginFormPage />
+        </DefaultLayout>
+      </Route>
+      <Route path="/signup">
+        <DefaultLayout isLoaded={isLoaded}>
+          <SignupFormPage />
+        </DefaultLayout>
+      </Route>
+      <Route exact path="/">
+        <DefaultLayout isLoaded={isLoaded}>
+          <LandingPage />
+        </DefaultLayout>
+      </Route>
+    </Switch>
   );
 }
 
