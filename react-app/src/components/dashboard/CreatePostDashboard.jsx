@@ -1,6 +1,7 @@
 import React from 'react';
 import { useHistory } from 'react-router-dom';
 import './CreatePostDashboard.css';
+import logo from '../../assets/logos/post-logo.png';
 
 const navSections = [
   {
@@ -110,9 +111,9 @@ const CreatePostDashboard = () => {
         <div className="ps-sidebar-top">
           <div className="ps-brand">
             <div className="ps-brand-icon" aria-hidden="true">
-              PS
+              <img id= "logo-image2" src= {logo} alt="logo"/>
             </div>
-            <span className="ps-brand-name">post stride</span>
+            {/* <span className="ps-brand-name">post stride</span> */}
           </div>
           <div className="ps-workspace">
             <span className="ps-workspace-label">Workspace</span>
@@ -123,9 +124,9 @@ const CreatePostDashboard = () => {
                 width="16"
                 height="16"
                 viewBox="0 0 16 16"
-                aria-hidden="true"
+                aria-hidden="true" 
               >
-                <path d="M4 6l4 4 4-4" />
+                <path d="M4 6l4 4 4-4" /> {/* this is the down arrow */}
               </svg>
             </button>
           </div>

@@ -96,6 +96,7 @@
   gap: 10px;
   width: 100%;
   background-color: #f7941d;
+  /* background-color: blue; */
   color: #ffffff;
   font-weight: 600;
   font-size: 15px;
@@ -108,6 +109,7 @@
 
 .ps-create-btn:hover {
   box-shadow: 0 10px 20px rgba(247, 148, 29, 0.25);
+  background-color: #1e3a5f;
   transform: translateY(-1px);
 }
 
@@ -436,4 +438,10 @@
   .ps-card-grid {
     grid-template-columns: 1fr;
   }
+}
+
+#logo-image2 {
+  width: 200px;
+  height: 50px;
+  margin-left: 140px;
 }
