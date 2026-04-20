@@ -1,7 +1,7 @@
 // constants
 const SET_USER = "session/SET_USER";
 const REMOVE_USER = "session/REMOVE_USER";
-
+// action creators
 const setUser = (user) => ({
 	type: SET_USER,
 	payload: user,
@@ -12,6 +12,8 @@ const removeUser = () => ({
 });
 
 const initialState = { user: null };
+
+// thunk action creators
 
 export const authenticate = () => async (dispatch) => {
 	const response = await fetch("/api/auth/", {
@@ -93,6 +95,8 @@ export const signUp = (username, email, password) => async (dispatch) => {
 		return ["An error occurred. Please try again."];
 	}
 };
+
+// reducer
 
 export default function reducer(state = initialState, action) {
 	switch (action.type) {
