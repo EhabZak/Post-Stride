@@ -1,0 +1,92 @@
+.ps-posts-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ps-post-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  background: #ffffff;
+  border: 1px solid #eaecef;
+  border-radius: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ps-post-row:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.ps-post-row-main {
+  min-width: 0;
+}
+
+.ps-post-caption {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #1e3a5f;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ps-post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 12px;
+  color: #7c8799;
+}
+
+.ps-post-status {
+  flex-shrink: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(30, 58, 95, 0.1);
+  color: #1e3a5f;
+}
+
+.ps-post-status--scheduled {
+  background: rgba(45, 93, 159, 0.14);
+  color: #2d5d9f;
+}
+
+.ps-post-status--published {
+  background: rgba(34, 160, 107, 0.14);
+  color: #1c8a5c;
+}
+
+.ps-post-status--failed {
+  background: rgba(229, 72, 77, 0.12);
+  color: #e5484d;
+}
+
+.ps-post-status--draft,
+.ps-post-status--canceled {
+  background: rgba(124, 135, 153, 0.15);
+  color: #5b6779;
+}
+
+.ps-posts-empty {
+  margin: 0;
+  color: #7c8799;
+  font-size: 14px;
+}
+
+.ps-posts-error {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: rgba(229, 72, 77, 0.08);
+  color: #e5484d;
+  font-size: 14px;
+}

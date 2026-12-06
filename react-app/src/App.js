@@ -7,6 +7,7 @@ import ProtectedRoute from "./components/auth/ProtectedRoute";
 import { authenticate } from "./store/session";
 import LandingPage from "./components/pages/LandingPage";
 import CreatePostDashboard from "./components/dashboard/CreatePostDashboard";
+import AllPosts from "./components/dashboard/AllPosts";
 import DefaultLayout from "./layouts/DefaultLayout";
 import DashboardLayout from "./layouts/DashboardLayout";
 
@@ -23,6 +24,11 @@ function App() {
 
   return (
     <Switch>
+      <ProtectedRoute path="/dashboard/posts">
+        <DashboardLayout>
+          <AllPosts />
+        </DashboardLayout>
+      </ProtectedRoute>
       <ProtectedRoute path="/dashboard">
         <DashboardLayout>
           <CreatePostDashboard />

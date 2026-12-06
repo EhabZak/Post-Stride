@@ -94,6 +94,10 @@ function toErrorList(data, fallbackMessage) {
 	if (data && typeof data.errors === "string") {
 		return [data.errors];
 	}
+	// The Flask posts routes respond with `{ error: "..." }`.
+	if (data && typeof data.error === "string") {
+		return [data.error];
+	}
 	return [fallbackMessage];
 }
 
