@@ -33,6 +33,15 @@ function App() {
           />
         </DashboardLayout>
       </ProtectedRoute>
+      <ProtectedRoute path="/dashboard/posts/drafts">
+        <DashboardLayout>
+          <AllPosts
+            title="Drafts"
+            status="draft"
+            emptyMessage="You don't have any drafts yet."
+          />
+        </DashboardLayout>
+      </ProtectedRoute>
       <ProtectedRoute path="/dashboard/posts">
         <DashboardLayout>
           <AllPosts />
