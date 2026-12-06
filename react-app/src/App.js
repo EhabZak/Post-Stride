@@ -8,6 +8,7 @@ import { authenticate } from "./store/session";
 import LandingPage from "./components/pages/LandingPage";
 import CreatePostDashboard from "./components/dashboard/CreatePostDashboard";
 import AllPosts from "./components/dashboard/AllPosts";
+import NewPost from "./components/dashboard/NewPost";
 import DefaultLayout from "./layouts/DefaultLayout";
 import DashboardLayout from "./layouts/DashboardLayout";
 
@@ -24,12 +25,26 @@ function App() {
 
   return (
     <Switch>
+      <ProtectedRoute path="/posts/new">
+        <DashboardLayout>
+          <NewPost />
+        </DashboardLayout>
+      </ProtectedRoute>
       <ProtectedRoute path="/dashboard/posts/posted">
         <DashboardLayout>
           <AllPosts
             title="Posted"
             status="published"
             emptyMessage="You don't have any posted posts yet."
+          />
+        </DashboardLayout>
+      </ProtectedRoute>
+      <ProtectedRoute path="/dashboard/posts/scheduled">
+        <DashboardLayout>
+          <AllPosts
+            title="Scheduled"
+            status="scheduled"
+            emptyMessage="You don't have any scheduled posts yet."
           />
         </DashboardLayout>
       </ProtectedRoute>

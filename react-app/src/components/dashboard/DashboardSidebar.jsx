@@ -70,7 +70,7 @@ const navSections = [
     items: [
       { label: 'Calendar', icon: postNavIcons.calendar },
       { label: 'All', to: '/dashboard/posts', icon: postNavIcons.all },
-      { label: 'Scheduled', icon: postNavIcons.scheduled },
+      { label: 'Scheduled', to: '/dashboard/posts/scheduled', icon: postNavIcons.scheduled },
       { label: 'Posted', to: '/dashboard/posts/posted', icon: postNavIcons.posted },
       { label: 'Drafts', to: '/dashboard/posts/drafts', icon: postNavIcons.drafts },
     ],
@@ -210,7 +210,7 @@ const DashboardSidebar = () => {
         <button
           type="button"
           className="ps-create-btn"
-          onClick={() => history.push('/dashboard')}
+          onClick={() => history.push('/posts/new')}
         >
           <span className="ps-create-btn-icon" aria-hidden="true">
             +
