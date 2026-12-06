@@ -25,14 +25,20 @@ const formatDate = (iso) => {
   });
 };
 
-const AllPosts = () => {
+// Lists the current user's posts. Pass `status` (e.g. "published") to only
+// load posts with that status from the backend.
+const AllPosts = ({
+  title = 'All posts',
+  status,
+  emptyMessage = "You don't have any posts yet.",
+}) => {
   const dispatch = useDispatch();
   const { byId, allIds, loading, errors } = useSelector((state) => state.posts);
   const posts = allIds.map((id) => byId[id]);
 
   useEffect(() => {
-    dispatch(thunkGetPosts());
-  }, [dispatch]);
+    dispatch(thunkGetPosts({ status }));
+  }, [dispatch, status]);
 
   return (
     <div className="ps-layout">
@@ -40,7 +46,7 @@ const AllPosts = () => {
 
       <main className="ps-main">
         <header className="ps-main-header">
-          <h1 className="ps-main-title">All posts</h1>
+          <h1 className="ps-main-title">{title}</h1>
         </header>
 
         {errors && (
@@ -54,7 +60,7 @@ const AllPosts = () => {
         )}
 
         {!loading && !errors && posts.length === 0 && (
-          <p className="ps-posts-empty">You don&apos;t have any posts yet.</p>
+          <p className="ps-posts-empty">{emptyMessage}</p>
         )}
 
         <ul className="ps-posts-list">

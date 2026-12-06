@@ -71,7 +71,7 @@ const navSections = [
       { label: 'Calendar', icon: postNavIcons.calendar },
       { label: 'All', to: '/dashboard/posts', icon: postNavIcons.all },
       { label: 'Scheduled', icon: postNavIcons.scheduled },
-      { label: 'Posted', icon: postNavIcons.posted },
+      { label: 'Posted', to: '/dashboard/posts/posted', icon: postNavIcons.posted },
       { label: 'Drafts', icon: postNavIcons.drafts },
     ],
   },

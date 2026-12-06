@@ -24,6 +24,15 @@ function App() {
 
   return (
     <Switch>
+      <ProtectedRoute path="/dashboard/posts/posted">
+        <DashboardLayout>
+          <AllPosts
+            title="Posted"
+            status="published"
+            emptyMessage="You don't have any posted posts yet."
+          />
+        </DashboardLayout>
+      </ProtectedRoute>
       <ProtectedRoute path="/dashboard/posts">
         <DashboardLayout>
           <AllPosts />

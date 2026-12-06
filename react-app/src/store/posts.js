@@ -85,7 +85,7 @@ export const clearPostsErrors = () => ({
 	type: CLEAR_POSTS_ERRORS,
 });
 
-// --- helpers ---
+// --- helpers This is the code for the posts slice ---
 
 function toErrorList(data, fallbackMessage) {
 	if (data && Array.isArray(data.errors)) {
@@ -119,11 +119,22 @@ function extractPostFromUpdateResponse(data) {
 
 // --- thunk action creators ---
 
-export const thunkGetPosts = () => async (dispatch) => {
+/**
+ * `filters` maps to the query params supported by GET /api/posts,
+ * e.g. `{ status: "published" }`. Empty values are skipped.
+ */
+export const thunkGetPosts = (filters = {}) => async (dispatch) => {
 	dispatch(setPostsLoading(true));
 	dispatch(clearPostsErrors());
 	try {
-		const response = await fetch("/api/posts", {
+		const params = new URLSearchParams();
+		Object.entries(filters).forEach(([key, value]) => {
+			if (value !== undefined && value !== null && value !== "") {
+				params.append(key, value);
+			}
+		});
+		const queryString = params.toString();
+		const response = await fetch(`/api/posts${queryString ? `?${queryString}` : ""}`, {
 			headers: {
 				"Content-Type": "application/json",
 			},
