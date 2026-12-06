@@ -3,6 +3,7 @@ import { useDispatch } from "react-redux";
 import { Route, Switch } from "react-router-dom";
 import SignupFormPage from "./components/SignupFormPage";
 import LoginFormPage from "./components/LoginFormPage";
+import ProtectedRoute from "./components/auth/ProtectedRoute";
 import { authenticate } from "./store/session";
 import LandingPage from "./components/pages/LandingPage";
 import CreatePostDashboard from "./components/dashboard/CreatePostDashboard";
@@ -22,11 +23,11 @@ function App() {
 
   return (
     <Switch>
-      <Route path="/dashboard">
+      <ProtectedRoute path="/dashboard">
         <DashboardLayout>
           <CreatePostDashboard />
         </DashboardLayout>
-      </Route>
+      </ProtectedRoute>
       <Route path="/login">
         <DefaultLayout isLoaded={isLoaded}>
           <LoginFormPage />
